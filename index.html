@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1b1f4b">
+<meta name="robots" content="noindex, nofollow">
+<title>ADHD Assessment</title>
+<meta name="claude:search" content="A bilingual English and Arabic attention and focus questionnaire with three entry points: a self-report, an observer report from a family member, and a clinician page that combines both against DSM-5-TR criteria. One question per screen with large tap answers, a progress bar, and a summary the respondent copies and sends by message. Similar to an ADHD rating scale or screening survey.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#141733; --ink2:#4a4f72; --mute:#8a8fb0; --line:#e6e8f2; --bg:#f5f6fb; --card:#ffffff;
+  --brand:#4f46e5; --brand2:#7c3aed; --teal:#0ea5a4; --amber:#f59e0b; --rose:#e11d48; --green:#10b981;
+  --r:22px; --shadow:0 20px 60px -20px rgba(30,27,90,.25), 0 2px 8px rgba(30,27,90,.06);
+  --font:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --font-ar:'IBM Plex Sans Arabic','SF Arabic','Geeza Pro','Noto Sans Arabic',Tahoma,sans-serif;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{font-family:var(--font);color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased;min-height:100dvh}
+html[dir=rtl] body{font-family:var(--font-ar)}
+.bgfx{position:fixed;inset:0;z-index:-1;overflow:hidden;background:radial-gradient(1200px 600px at 10% -10%,#e0e7ff 0,transparent 60%),radial-gradient(900px 500px at 110% 10%,#f3e8ff 0,transparent 55%),radial-gradient(800px 500px at 50% 120%,#ccfbf1 0,transparent 60%),var(--bg)}
+.wrap{max-width:760px;margin:0 auto;padding:18px 18px 120px}
+.wide{max-width:1100px}
+header.top{display:flex;align-items:center;gap:12px;padding:6px 2px 14px}
+.logo{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,var(--brand),var(--brand2));display:grid;place-items:center;color:#fff;font-weight:800;box-shadow:0 8px 20px -6px rgba(79,70,229,.6)}
+.ttl{font-weight:700;font-size:15px;line-height:1.2}
+.ttl small{display:block;color:var(--mute);font-weight:500;font-size:12px}
+.sp{flex:1}
+.pill-btn{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:8px 14px;font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+.pill-btn:hover{border-color:#c7cbe6}
+.progress{height:6px;background:#e7e8f3;border-radius:99px;overflow:hidden;margin:2px 0 18px}
+.progress>i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--brand),var(--brand2),var(--teal));border-radius:99px;transition:width .45s cubic-bezier(.2,.8,.2,1)}
+.meta{display:flex;justify-content:space-between;color:var(--mute);font-size:12.5px;font-weight:600;margin-bottom:8px;letter-spacing:.02em}
+.card{background:rgba(255,255,255,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.9);border-radius:var(--r);box-shadow:var(--shadow);padding:30px 26px}
+.anim{animation:in .42s cubic-bezier(.2,.8,.2,1)}
+.anim.back{animation:inb .42s cubic-bezier(.2,.8,.2,1)}
+@keyframes in{from{opacity:0;transform:translateX(28px) scale(.99)}to{opacity:1;transform:none}}
+@keyframes inb{from{opacity:0;transform:translateX(-28px) scale(.99)}to{opacity:1;transform:none}}
+html[dir=rtl] .anim{animation-name:inb} html[dir=rtl] .anim.back{animation-name:in}
+.kicker{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--brand);background:#eef0ff;padding:6px 10px;border-radius:999px}
+html[dir=rtl] .kicker{letter-spacing:0}
+h1{font-size:30px;line-height:1.15;margin:14px 0 10px;letter-spacing:-.02em}
+h2{font-size:23px;line-height:1.3;margin:14px 0 6px;letter-spacing:-.01em;font-weight:700}
+html[dir=rtl] h1,html[dir=rtl] h2{letter-spacing:0;line-height:1.5}
+p.lead{color:var(--ink2);font-size:16px;line-height:1.6;margin:6px 0 0}
+.stem{color:var(--mute);font-size:14px;font-weight:600;margin-top:6px}
+.opts{display:grid;gap:10px;margin-top:22px}
+.opt{display:flex;align-items:center;gap:14px;width:100%;text-align:start;border:1.5px solid var(--line);background:#fff;border-radius:16px;padding:15px 16px;font:inherit;font-size:16px;font-weight:600;color:var(--ink);cursor:pointer;transition:transform .12s, border-color .15s, box-shadow .15s, background .15s}
+.opt:hover{border-color:#c4c8f0;transform:translateY(-1px);box-shadow:0 8px 18px -10px rgba(79,70,229,.35)}
+.opt:active{transform:scale(.99)}
+.opt .k{flex:none;width:30px;height:30px;border-radius:10px;display:grid;place-items:center;font-size:13px;font-weight:800;background:#f1f2f9;color:var(--ink2)}
+.opt .lab{flex:1}
+.opt .lab small{display:block;font-weight:500;color:var(--mute);font-size:13px;margin-top:2px}
+.opt.sel{border-color:var(--brand);background:linear-gradient(0deg,#f4f3ff,#fff);box-shadow:0 0 0 4px rgba(79,70,229,.12)}
+.opt.sel .k{background:var(--brand);color:#fff}
+.lik .opt .bar{flex:none;width:64px;height:8px;border-radius:9px;background:#eef0f7;overflow:hidden}
+.lik .opt .bar>b{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#a5b4fc,#7c3aed)}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.chip{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:11px 16px;font:inherit;font-size:15px;font-weight:600;cursor:pointer;color:var(--ink)}
+.chip.sel{border-color:var(--teal);background:#e8fbf9;color:#0b6e6d}
+textarea,input[type=text],input[type=number],input[type=date],select{width:100%;border:1.5px solid var(--line);border-radius:14px;padding:13px 14px;font:inherit;font-size:15px;background:#fff;color:var(--ink);outline:none;transition:border-color .15s, box-shadow .15s}
+textarea{min-height:140px;resize:vertical;line-height:1.55}
+textarea:focus,input:focus,select:focus{border-color:var(--brand);box-shadow:0 0 0 4px rgba(79,70,229,.12)}
+.actions{display:flex;gap:10px;margin-top:22px;align-items:center}
+.btn{border:0;border-radius:14px;padding:14px 20px;font:inherit;font-size:15px;font-weight:700;cursor:pointer;background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff;box-shadow:0 12px 24px -12px rgba(79,70,229,.8);transition:transform .12s, filter .15s}
+.btn:hover{filter:brightness(1.06);transform:translateY(-1px)}
+.btn.ghost{background:#fff;color:var(--ink);border:1.5px solid var(--line);box-shadow:none}
+.btn.teal{background:linear-gradient(135deg,#0ea5a4,#0891b2);box-shadow:0 12px 24px -12px rgba(14,165,164,.8)}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.back-link{background:none;border:0;color:var(--mute);font:inherit;font-weight:600;font-size:14px;cursor:pointer;padding:8px 0;display:inline-flex;gap:6px;align-items:center}
+.back-link:hover{color:var(--ink)}
+.hint{font-size:12.5px;color:var(--mute);margin-top:14px}
+.kbd{font-family:ui-monospace,monospace;font-size:11px;border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;padding:1px 5px;background:#fff}
+.roles{display:grid;gap:14px;margin-top:22px}
+.role{display:flex;gap:16px;align-items:center;padding:18px;border-radius:18px;border:1.5px solid var(--line);background:#fff;cursor:pointer;text-align:start;font:inherit;color:inherit;transition:all .15s}
+.role:hover{border-color:#c4c8f0;transform:translateY(-2px);box-shadow:0 14px 28px -16px rgba(79,70,229,.45)}
+.role .ic{flex:none;width:52px;height:52px;border-radius:16px;display:grid;place-items:center;font-size:24px}
+.role b{display:block;font-size:17px}
+.role span{color:var(--ink2);font-size:14px}
+.note{display:flex;gap:10px;background:#fff8eb;border:1px solid #fde7b0;color:#7a4b00;border-radius:14px;padding:12px 14px;font-size:13.5px;line-height:1.5;margin-top:18px}
+.note.blue{background:#eef4ff;border-color:#d6e2ff;color:#1e3a8a}
+.note.rose{background:#fff1f3;border-color:#fecdd3;color:#881337}
+.done-ic{width:74px;height:74px;border-radius:24px;display:grid;place-items:center;background:linear-gradient(135deg,#10b981,#0ea5a4);color:#fff;font-size:36px;box-shadow:0 18px 30px -14px rgba(16,185,129,.8);animation:pop .5s cubic-bezier(.2,1.6,.4,1)}
+@keyframes pop{from{transform:scale(.4);opacity:0}to{transform:none;opacity:1}}
+.sumbox{white-space:pre-wrap;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;background:#0f1230;color:#d9dcff;border-radius:14px;padding:16px;max-height:280px;overflow:auto;direction:ltr;text-align:left;margin-top:16px}
+.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(30px);background:#141733;color:#fff;padding:12px 18px;border-radius:12px;font-size:14px;font-weight:600;opacity:0;transition:all .3s;z-index:50}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+/* clinician */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:820px){.grid2{grid-template-columns:1fr}}
+.panel{background:rgba(255,255,255,.9);border:1px solid #fff;border-radius:20px;box-shadow:var(--shadow);padding:20px;margin-top:16px}
+.panel h3{margin:0 0 4px;font-size:16px;display:flex;align-items:center;gap:10px}
+.panel h3 .n{width:26px;height:26px;border-radius:8px;background:#eef0ff;color:var(--brand);display:grid;place-items:center;font-size:13px}
+.panel .sub{color:var(--mute);font-size:13px;margin:0 0 12px}
+.status{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:4px 10px;font-size:12px;font-weight:700}
+.s-ok{background:#dcfce7;color:#166534}.s-no{background:#f1f5f9;color:#475569}.s-warn{background:#fef3c7;color:#92400e}.s-bad{background:#ffe4e6;color:#9f1239}
+table.sym{width:100%;border-collapse:separate;border-spacing:0;font-size:13.5px}
+table.sym th{font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);text-align:start;padding:8px;border-bottom:1px solid var(--line)}
+html[dir=rtl] table.sym th{letter-spacing:0}
+table.sym td{padding:8px;border-bottom:1px solid #f0f1f7;vertical-align:middle}
+table.sym tr.dom td{background:#f7f7fd;font-weight:700;color:var(--brand);font-size:12.5px}
+.sc{display:inline-grid;place-items:center;min-width:28px;height:26px;border-radius:8px;font-weight:800;font-size:12.5px;background:#f1f2f9;color:#8a8fb0}
+.sc.s3,.sc.s4{background:#4f46e5;color:#fff}.sc.s2{background:#e0e7ff;color:#3730a3}.sc.s1,.sc.s0{background:#f1f2f9;color:#6b7095}
+tr.disc td:first-child{box-shadow:inset 3px 0 0 var(--amber)}
+html[dir=rtl] tr.disc td:first-child{box-shadow:inset -3px 0 0 var(--amber)}
+.tog{appearance:none;width:42px;height:24px;border-radius:99px;background:#dfe1ee;position:relative;cursor:pointer;transition:background .2s;flex:none;margin:0}
+.tog:after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.2);transition:left .2s}
+.tog:checked{background:var(--brand)}.tog:checked:after{left:21px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:6px}
+@media(max-width:820px){.kpis{grid-template-columns:repeat(2,1fr)}}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px}
+.kpi .v{font-size:26px;font-weight:800;letter-spacing:-.02em}
+.kpi .l{font-size:12px;color:var(--mute);font-weight:600}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.field{display:grid;gap:6px;margin-top:10px}
+.field label{font-size:12.5px;font-weight:700;color:var(--ink2)}
+.crit{display:grid;grid-template-columns:44px 1fr 220px;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid #f0f1f7}
+@media(max-width:820px){.crit{grid-template-columns:44px 1fr}.crit select{grid-column:1/-1}}
+.crit .L{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-weight:800;background:#eef0ff;color:var(--brand)}
+.crit .t b{display:block;font-size:14.5px}.crit .t span{font-size:12.5px;color:var(--mute)}
+.mim{display:grid;grid-template-columns:1fr 190px;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid #f0f1f7;font-size:14px}
+.mim small{display:block;color:var(--mute);font-size:12px}
+.labs{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+@media(max-width:820px){.labs{grid-template-columns:repeat(2,1fr)}}
+.verdict{border-radius:18px;padding:18px;color:#fff;background:linear-gradient(135deg,#1b1f4b,#3b2f86);margin-top:16px}
+.verdict .big{font-size:20px;font-weight:800;margin:4px 0}
+.verdict .small{opacity:.8;font-size:13.5px;line-height:1.5}
+pre.notebox{white-space:pre-wrap;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;line-height:1.55;background:#0f1230;color:#e2e5ff;border-radius:14px;padding:18px;direction:ltr;text-align:left;margin:0;max-height:520px;overflow:auto}
+.fab{position:fixed;bottom:18px;inset-inline-end:18px;z-index:20}
+@media print{.bgfx,header.top,.noprint,.fab{display:none!important} body{background:#fff} .panel{box-shadow:none;border:1px solid #ddd;break-inside:avoid} pre.notebox{background:#fff;color:#000;max-height:none;border:1px solid #ccc}}
+</style>
+</head>
+<body>
+<div class="bgfx"></div>
+<div class="wrap" id="wrap">
+  <header class="top">
+    <div class="logo">A</div>
+    <div class="ttl" id="appTitle"></div>
+    <div class="sp"></div>
+    <button class="pill-btn" id="langBtn" type="button"></button>
+  </header>
+  <main id="app"></main>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* =========================================================================
+   ADHD structured assessment: self-report, home-observer report, clinician
+   synthesis. All data stays on the device (localStorage). Results travel as
+   a text message the respondent chooses to send. No server, no tracking.
+   ========================================================================= */
+const SUBJECT = "Layan", SUBJECT_AR = "لَيان";
+const VERSION = "ADHD1";
+const DOB = "2008-01-22";
+function ageNow(){const d=new Date(),b=new Date(2008,0,22);let a=d.getFullYear()-b.getFullYear();if(d.getMonth()<b.getMonth()||(d.getMonth()===b.getMonth()&&d.getDate()<b.getDate()))a--;return a;}
+
+/* ---------- symptom bank (DSM-5-TR aligned, own wording) ---------- */
+const ITEMS = [
+ {d:"IA",short:"Careless mistakes / misses details",
+  self:["I make careless mistakes or miss details in study, work, or other tasks","أرتكب أخطاءً غير مقصودة أو أُغفل التفاصيل في الدراسة أو العمل أو المهام الأخرى"],
+  she:["She makes careless mistakes or misses details in study, work, or other tasks","ترتكب أخطاءً غير مقصودة أو تُغفل التفاصيل في الدراسة أو العمل أو المهام الأخرى"]},
+ {d:"IA",short:"Difficulty sustaining attention",
+  self:["I have trouble holding attention on tasks, reading, lectures, or long activities","أجد صعوبة في الحفاظ على التركيز في المهام أو القراءة أو المحاضرات أو الأنشطة الطويلة"],
+  she:["She has trouble holding attention on tasks, reading, or long activities","تجد صعوبة في الحفاظ على التركيز في المهام أو القراءة أو الأنشطة الطويلة"]},
+ {d:"IA",short:"Seems not to listen",
+  self:["I seem not to listen when spoken to directly, even with no obvious distraction","يبدو أنني لا أُصغي حين يُحدِّثني أحد مباشرةً، حتى دون وجود ما يُشتِّتني"],
+  she:["She seems not to listen when spoken to directly, even with no obvious distraction","يبدو أنها لا تُصغي حين يُحدِّثها أحد مباشرةً، حتى دون وجود ما يُشتِّتها"]},
+ {d:"IA",short:"Fails to follow through / finish",
+  self:["I don't follow through on instructions and leave work or duties unfinished","لا أُنفِّذ التعليمات ولا أُنهي الواجبات أو المهام (أفقد التركيز أو أنشغل بغيرها)"],
+  she:["She doesn't follow through on instructions and leaves work or duties unfinished","لا تُنفِّذ التعليمات ولا تُنهي الواجبات أو المهام (تفقد التركيز أو تنشغل بغيرها)"]},
+ {d:"IA",short:"Poor organization / time management",q:1,
+  self:["I have difficulty organizing tasks and time (poor planning, missed deadlines)","أجد صعوبة في تنظيم المهام والوقت (سوء تخطيط، تأخُّر عن المواعيد النهائية)"],
+  she:["She has difficulty organizing tasks and time (poor planning, missed deadlines)","تجد صعوبة في تنظيم المهام والوقت (سوء تخطيط، تأخُّر عن المواعيد)"]},
+ {d:"IA",short:"Avoids sustained mental effort",q:1,
+  self:["I avoid or put off tasks that need sustained mental effort (long reports, studying)","أتجنَّب أو أؤجِّل المهام التي تتطلب جهداً ذهنياً مستمراً (المذاكرة، التقارير الطويلة)"],
+  she:["She avoids or puts off tasks that need sustained mental effort (studying, paperwork)","تتجنَّب أو تؤجِّل المهام التي تتطلب جهداً ذهنياً مستمراً (المذاكرة، الأوراق)"]},
+ {d:"IA",short:"Loses things",
+  self:["I lose things I need (phone, keys, papers, glasses, books, wallet)","أفقد الأشياء التي أحتاجها (الهاتف، المفاتيح، الأوراق، النظارة، الكتب، المحفظة)"],
+  she:["She loses things she needs (phone, keys, papers, glasses, books, wallet)","تفقد الأشياء التي تحتاجها (الهاتف، المفاتيح، الأوراق، النظارة، الكتب، المحفظة)"]},
+ {d:"IA",short:"Easily distracted",
+  self:["I am easily distracted by things around me or by unrelated thoughts","أنشغل بسهولة بما حولي أو بأفكار غير متصلة بما أفعل"],
+  she:["She is easily distracted by her surroundings or by unrelated thoughts","تنشغل بسهولة بما حولها أو بأفكار غير متصلة بما تفعل"]},
+ {d:"IA",short:"Forgetful in daily activities",q:1,
+  self:["I am forgetful in daily activities (errands, chores, appointments, returning calls)","أنسى في أموري اليومية (المهام، الأعمال المنزلية، المواعيد، الردّ على المكالمات)"],
+  she:["She is forgetful in daily activities (errands, chores, appointments, returning calls)","تنسى في أمورها اليومية (المهام، الأعمال المنزلية، المواعيد، الردّ على المكالمات)"]},
+ {d:"HI",short:"Fidgets / squirms",q:1,
+  self:["I fidget, tap my hands or feet, or squirm in my seat","أُحرِّك يديَّ أو قدميَّ أو أتلوَّى في مقعدي"],
+  she:["She fidgets, taps her hands or feet, or squirms in her seat","تُحرِّك يديها أو قدميها أو تتلوَّى في مقعدها"]},
+ {d:"HI",short:"Leaves seat",
+  self:["I leave my seat when staying seated is expected (lectures, meetings, meals)","أترك مقعدي في المواقف التي يُتوقَّع فيها البقاء جالسةً (المحاضرات، الاجتماعات، الوجبات)"],
+  she:["She leaves her seat when staying seated is expected (meals, gatherings)","تترك مقعدها في المواقف التي يُتوقَّع فيها البقاء جالسةً (الوجبات، الجَمعات)"]},
+ {d:"HI",short:"Restlessness",
+  self:["I feel restless inside, more than visibly running about","أشعر بعدم استقرار داخلي أكثر من حركة ظاهرة"],
+  she:["She seems restless, more an inner restlessness than visibly running about","تبدو غير مستقرة، توتر داخلي أكثر من حركة ظاهرة"]},
+ {d:"HI",short:"Can't do leisure quietly",
+  self:["I find it hard to relax or do leisure activities quietly","أجد صعوبة في الاسترخاء أو ممارسة أوقات الفراغ بهدوء"],
+  she:["She finds it hard to relax or do leisure activities quietly","تجد صعوبة في الاسترخاء أو ممارسة أوقات الفراغ بهدوء"]},
+ {d:"HI",short:"\"On the go\" / driven by a motor",q:1,
+  self:["I am 'on the go', as if driven by a motor; hard to stay still for long","أكون في حركة دائمة وكأن بداخلي مُحرِّكاً لا يتوقف؛ يصعب عليَّ السكون طويلاً"],
+  she:["She is 'on the go', as if driven by a motor; hard for her to keep still","تكون في حركة دائمة وكأن بداخلها مُحرِّكاً لا يتوقف؛ يصعب عليها السكون"]},
+ {d:"HI",short:"Talks excessively",
+  self:["I talk excessively","أتحدَّث بكثرة"],
+  she:["She talks excessively","تتحدَّث بكثرة"]},
+ {d:"HI",short:"Blurts out answers",
+  self:["I blurt out answers before a question is finished, or finish people's sentences","أُجيب قبل اكتمال السؤال أو أُكمل كلام الآخرين"],
+  she:["She blurts out answers before a question is finished, or finishes people's sentences","تُجيب قبل اكتمال السؤال أو تُكمل كلام الآخرين"]},
+ {d:"HI",short:"Difficulty waiting turn",
+  self:["I find it hard to wait my turn (in a queue or in conversation)","أجد صعوبة في انتظار دوري (في الطابور أو في الحديث)"],
+  she:["She finds it hard to wait her turn (in a queue or in conversation)","تجد صعوبة في انتظار دورها (في الطابور أو في الحديث)"]},
+ {d:"HI",short:"Interrupts / intrudes",
+  self:["I interrupt or intrude on others (conversations, activities)","أُقاطع الآخرين أو أتدخَّل في شؤونهم (الأحاديث، الأنشطة)"],
+  she:["She interrupts or intrudes on others (conversations, activities)","تُقاطع الآخرين أو تتدخَّل في شؤونهم (الأحاديث، الأنشطة)"]}
+];
+
+const LIK = [["Never","أبداً"],["Rarely","نادراً"],["Sometimes","أحياناً"],["Often","غالباً"],["Very often","دائماً تقريباً"]];
+const IMP = [{v:0,l:["None","لا يوجد"]},{v:1,l:["Mild","بسيط"]},{v:2,l:["Moderate","متوسط"]},{v:3,l:["Severe","شديد"]},{v:"na",l:["Not applicable","لا ينطبق"]}];
+const PHQ = [{v:0,l:["Not at all","إطلاقاً"]},{v:1,l:["Several days","عدة أيام"]},{v:2,l:["More than half the days","أكثر من نصف الأيام"]},{v:3,l:["Nearly every day","تقريباً كل يوم"]}];
+
+/* ---------- state ---------- */
+const LS={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
+let LANG = LS.get("adhd_lang2") || "ar";
+let ROLE = null, STEPS = [], IDX = 0, ANS = {}, DIR = "f";
+const T = (en, ar) => LANG === "ar" ? ar : en;
+const L2 = a => LANG === "ar" ? a[1] : a[0];
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("on"),2200)}
+function save(){ if(ROLE && ROLE!=="clinician") LS.set("adhd_"+ROLE, JSON.stringify({ANS,IDX})); }
+
+/* ---------- flows ---------- */
+function likertSteps(form){
+  const out=[];
+  out.push({type:"section",k:["Part 1 of 5","الجزء 1 من 5"],
+    t: form==="self"?["Attention and focus","الانتباه والتركيز"]:["Attention and focus","الانتباه والتركيز"],
+    s: form==="self"?["Think about the past 6 months. Answer for your usual self, not an occasional bad day. Tap an answer and it moves on.","فكّري في الأشهر الستة الماضية. أجيبي عن حالك المعتاد، لا عن يوم سيئ عابر. اضغطي الإجابة وسينتقل السؤال تلقائياً."]
+                   :["Think about Layan over the past 6 months, at home and anywhere you see her. Answer for her usual self, not an occasional bad day. Tap an answer and it moves on.","فكّري في لَيان خلال الأشهر الستة الماضية، في المنزل وأي مكان ترينها فيه. أجيبي عن حالها المعتاد لا عن يوم سيئ عابر. اضغطي الإجابة وسينتقل السؤال تلقائياً."]});
+  ITEMS.forEach((it,i)=>{
+    if(i===9) out.push({type:"section",k:["Part 2 of 5","الجزء 2 من 5"],t:["Activity and impulsivity","النشاط والاندفاعية"],
+      s:form==="self"?["Same scale, same 6 months. Nine more.","المقياس نفسه، والأشهر الستة نفسها. تسع عبارات أخرى."]:["Same scale, same 6 months. Nine more.","المقياس نفسه، والأشهر الستة نفسها. تسع عبارات أخرى."]});
+    out.push({type:"likert",id:"s"+(i+1),n:i+1,q:it[form]});
+  });
+  return out;
+}
+function flowSelf(){
+  return [
+    {type:"intro"},
+    ...likertSteps("self"),
+    {type:"section",k:["Part 3 of 5","الجزء 3 من 5"],t:["When did it start?","متى بدأ الأمر؟"],s:["Think back to primary school, before age 12.","ارجعي بذاكرتك إلى المرحلة الابتدائية، قبل سن 12."]},
+    {type:"choice",id:"onset",q:["Before age 12, were difficulties like these noticeable?","قبل سن 12، هل كانت صعوبات كهذه ملحوظة؟"],
+      opts:[{v:"no",l:["Not really","ليس فعلاً"]},{v:"some",l:["A little","قليلاً"]},{v:"yes",l:["Clearly yes","نعم بوضوح"]},{v:"dk",l:["I don't remember","لا أتذكّر"]}]},
+    {type:"multi",id:"onset_src",q:["Did anyone point it out back then?","هل لاحظ ذلك أحد في ذلك الوقت؟"],s:["Tap all that apply, or skip.","اختاري كل ما ينطبق، أو تجاوزي."],
+      opts:[{v:"teacher",l:["Teachers' comments","ملاحظات المعلمات"]},{v:"reports",l:["Report cards","الشهادات المدرسية"]},{v:"parents",l:["Parents","الوالدان"]},{v:"siblings",l:["Siblings","الإخوة"]},{v:"none",l:["Nobody","لا أحد"]}]},
+    {type:"section",k:["Part 4 of 5","الجزء 4 من 5"],t:["Impact on daily life","الأثر على الحياة اليومية"],s:["Symptoms matter only if they get in the way. How much have these difficulties affected each area?","الأعراض لا تُعتدّ إلا إذا أعاقت. إلى أي حد أثّرت هذه الصعوبات في كل مجال؟"]},
+    {type:"imp",id:"i_study",q:["University studies, lectures, and exams","الدراسة الجامعية والمحاضرات والاختبارات"]},
+    {type:"imp",id:"i_time",q:["Time management, deadlines, punctuality","إدارة الوقت والمواعيد النهائية والالتزام بالمواعيد"]},
+    {type:"imp",id:"i_home",q:["Organizing daily life and responsibilities at home","تنظيم الحياة اليومية والمسؤوليات في المنزل"]},
+    {type:"imp",id:"i_rel",q:["Relationships with family and friends","العلاقات مع الأسرة والصديقات"]},
+    {type:"imp",id:"i_emo",q:["Emotions: frustration, overwhelm, self-confidence","المشاعر: الإحباط، الضغط، الثقة بالنفس"]},
+    {type:"imp",id:"i_drive",q:["Driving or road safety","القيادة أو السلامة على الطريق"]},
+    {type:"section",k:["Part 5 of 5","الجزء 5 من 5"],t:["Things that can look like ADHD","أمور قد تُشبه ADHD"],s:["Sleep, mood, and stress can mimic attention problems. A few quick questions.","النوم والمزاج والضغوط قد تُحاكي مشكلات الانتباه. بضعة أسئلة سريعة."]},
+    {type:"choice",id:"sleep_h",q:["On a typical school night, how many hours do you actually sleep?","في ليلة دراسية معتادة، كم ساعة تنامين فعلياً؟"],
+      opts:[{v:"lt5",l:["Under 5","أقل من 5"]},{v:"5_6",l:["5 to 6","من 5 إلى 6"]},{v:"6_7",l:["6 to 7","من 6 إلى 7"]},{v:"7_8",l:["7 to 8","من 7 إلى 8"]},{v:"gt8",l:["Over 8","أكثر من 8"]}]},
+    {type:"choice",id:"sleepy",q:["How often do you feel sleepy or foggy during the day?","كم مرة تشعرين بالنعاس أو التشوّش خلال النهار؟"],opts:LIK.map((l,i)=>({v:i,l}))},
+    {type:"choice",id:"phq1",k:["Over the last 2 weeks","خلال الأسبوعين الماضيين"],q:["Little interest or pleasure in doing things","قلة الاهتمام أو المتعة في فعل الأشياء"],opts:PHQ},
+    {type:"choice",id:"phq2",k:["Over the last 2 weeks","خلال الأسبوعين الماضيين"],q:["Feeling down, depressed, or hopeless","الشعور بالضيق أو الاكتئاب أو اليأس"],opts:PHQ},
+    {type:"choice",id:"gad1",k:["Over the last 2 weeks","خلال الأسبوعين الماضيين"],q:["Feeling nervous, anxious, or on edge","الشعور بالتوتر أو القلق أو العصبية"],opts:PHQ},
+    {type:"choice",id:"gad2",k:["Over the last 2 weeks","خلال الأسبوعين الماضيين"],q:["Not being able to stop or control worrying","عدم القدرة على إيقاف القلق أو التحكم فيه"],opts:PHQ},
+    {type:"choice",id:"caff",q:["Coffee, tea, or energy drinks per day?","كم كوباً من القهوة أو الشاي أو مشروبات الطاقة يومياً؟"],
+      opts:[{v:"0",l:["None","لا شيء"]},{v:"1_2",l:["1 to 2","1 إلى 2"]},{v:"3_4",l:["3 to 4","3 إلى 4"]},{v:"5p",l:["5 or more","5 أو أكثر"]}]},
+    {type:"multi",id:"meds",q:["Are you currently taking any of these?","هل تتناولين حالياً أياً مما يلي؟"],s:["Tap all that apply.","اختاري كل ما ينطبق."],
+      opts:[{v:"iron",l:["Iron","الحديد"]},{v:"vitd",l:["Vitamin D","فيتامين د"]},{v:"supp",l:["Other supplements","مكمّلات أخرى"]},{v:"rx",l:["Prescription medicine","دواء بوصفة طبية"]},{v:"none",l:["None","لا شيء"]}]},
+    {type:"text",id:"free",q:["In your own words","بكلماتك الخاصة"],s:["What made you wonder about ADHD? A recent example helps more than a general description.","ما الذي جعلكِ تتساءلين عن ADHD؟ مثال حديث يفيد أكثر من وصف عام."]},
+    {type:"done"}
+  ];
+}
+function flowSister(){
+  return [
+    {type:"intro"},
+    {type:"choice",id:"contact",q:["How much time do you spend with Layan on a typical day?","كم من الوقت تقضين مع لَيان في اليوم المعتاد؟"],
+      opts:[{v:"lt1",l:["Under an hour","أقل من ساعة"]},{v:"1_3",l:["1 to 3 hours","من 1 إلى 3 ساعات"]},{v:"3p",l:["More than 3 hours","أكثر من 3 ساعات"]}]},
+    ...likertSteps("she"),
+    {type:"section",k:["Part 3 of 5","الجزء 3 من 5"],t:["When she was younger","حين كانت أصغر"],s:["You knew Layan as a child. Think back to her primary-school years, before age 12.","عرفتِ لَيان في طفولتها. ارجعي بذاكرتك إلى سنواتها الابتدائية، قبل سن 12."]},
+    {type:"choice",id:"onset",q:["Before age 12, were difficulties like these noticeable in her?","قبل سن 12، هل كانت صعوبات كهذه ملحوظة عليها؟"],
+      opts:[{v:"no",l:["Not really","ليس فعلاً"]},{v:"some",l:["A little","قليلاً"]},{v:"yes",l:["Clearly yes","نعم بوضوح"]},{v:"dk",l:["I can't remember / too young","لا أتذكّر / كنت صغيرة"]}]},
+    {type:"section",k:["Part 4 of 5","الجزء 4 من 5"],t:["What you see at home","ما ترينه في المنزل"],s:["How much do these difficulties get in her way, from what you see?","إلى أي حد تُعيقها هذه الصعوبات بحسب ما ترين؟"]},
+    {type:"imp",id:"i_home",q:["Home responsibilities and routines","المسؤوليات والروتين في المنزل"]},
+    {type:"imp",id:"i_time",q:["Time, lateness, keeping track of plans","الوقت والتأخر ومتابعة الخطط"]},
+    {type:"imp",id:"i_study",q:["Studying at home (starting, sticking with it)","المذاكرة في المنزل (البدء والاستمرار)"]},
+    {type:"imp",id:"i_rel",q:["Getting along with family","التعامل مع أفراد الأسرة"]},
+    {type:"imp",id:"i_emo",q:["Emotional reactions: frustration, overwhelm","ردود الفعل العاطفية: الإحباط، الضغط"]},
+    {type:"section",k:["Part 5 of 5","الجزء 5 من 5"],t:["A few last things","أمور أخيرة"],s:["Quick observations that help separate ADHD from look-alikes.","ملاحظات سريعة تساعد على تمييز ADHD عمّا يشبهه."]},
+    {type:"choice",id:"o_sleep",q:["Does she seem short on sleep or stay up very late?","هل تبدو قليلة النوم أو تسهر كثيراً؟"],opts:LIK.map((l,i)=>({v:i,l}))},
+    {type:"choice",id:"o_mood",q:["Lately, does she seem anxious, stressed, or low?","مؤخراً، هل تبدو قلقة أو متوترة أو حزينة؟"],opts:LIK.map((l,i)=>({v:i,l}))},
+    {type:"choice",id:"o_change",q:["Compared with a year or two ago, is this","مقارنةً بسنة أو سنتين مضت، هل هذا"],
+      opts:[{v:"same",l:["Much the same, she has always been like this","تقريباً كما هو، دائماً كانت هكذا"]},{v:"worse",l:["Worse recently","أسوأ مؤخراً"]},{v:"better",l:["Better","أفضل"]},{v:"dk",l:["Not sure","لست متأكدة"]}]},
+    {type:"text",id:"free",q:["Examples help most","الأمثلة هي الأكثر فائدة"],s:["Describe one or two real moments that show what you see. Optional.","صِفي موقفاً أو موقفين حقيقيين يوضّحان ما ترينه. اختياري."]},
+    {type:"done"}
+  ];
+}
+
+/* ---------- routing ---------- */
+function setLang(l){
+  LANG=l; LS.set("adhd_lang2",l);
+  document.documentElement.lang=l; document.documentElement.dir = l==="ar"?"rtl":"ltr";
+  $("#langBtn").textContent = l==="ar"?"English":"العربية";
+  render();
+}
+$("#langBtn").onclick=()=>setLang(LANG==="ar"?"en":"ar");
+window.addEventListener("hashchange",route);
+function route(){
+  const h=location.hash.replace("#","").toLowerCase();
+  ROLE = ["layan","sister","clinician"].includes(h)?h:null;
+  $("#wrap").classList.toggle("wide", ROLE==="clinician");
+  if(ROLE==="layan"||ROLE==="sister"){
+    STEPS = ROLE==="layan"?flowSelf():flowSister();
+    const s=JSON.parse(LS.get("adhd_"+ROLE)||"null");
+    ANS = s?.ANS||{}; IDX = Math.min(s?.IDX||0, STEPS.length-1);
+  }
+  render();
+}
+function header(){
+  const titles={null:["Attention assessment","تقييم الانتباه"],layan:["Your questionnaire","استبيانك"],sister:["About Layan","عن لَيان"],clinician:["Clinician synthesis","التوليف الإكلينيكي"]};
+  $("#appTitle").innerHTML = `${esc(L2(titles[ROLE]))}<small>${esc(T("ADHD structured assessment","تقييم منظّم لـ ADHD"))}</small>`;
+}
+function render(){
+  header();
+  if(!ROLE) return renderLanding();
+  if(ROLE==="clinician") return renderClinician();
+  renderStep();
+}
+
+/* ---------- landing ---------- */
+function renderLanding(){
+  $("#app").innerHTML = `
+  <div class="card anim">
+    <span class="kicker">${T("Three perspectives, one picture","ثلاث زوايا، صورة واحدة")}</span>
+    <h1>${T("Attention and focus assessment","تقييم الانتباه والتركيز")}</h1>
+    <p class="lead">${T("Each person opens their own form. It takes about 7 minutes, works on a phone, and nothing is stored online.","يفتح كل شخص نموذجه الخاص. يستغرق نحو 7 دقائق، ويعمل على الجوال، ولا يُحفظ شيء على الإنترنت.")}</p>
+    <div class="roles">
+      <button class="role" onclick="location.hash='layan'"><div class="ic" style="background:#eef0ff">🌙</div><div><b>${T("Layan","لَيان")}</b><span>${T("Self-report: how things are for you","تقرير ذاتي: كيف تجدين الأمور")}</span></div></button>
+      <button class="role" onclick="location.hash='sister'"><div class="ic" style="background:#e8fbf9">🏠</div><div><b>${T("Sister at home","الأخت في المنزل")}</b><span>${T("Observer report: what you see in Layan","تقرير الملاحِظة: ما ترينه في لَيان")}</span></div></button>
+      <button class="role" onclick="location.hash='clinician'"><div class="ic" style="background:#fff3e0">🩺</div><div><b>${T("Clinician","الطبيب")}</b><span>${T("Combine both reports and apply DSM-5-TR criteria","دمج التقريرين وتطبيق معايير DSM-5-TR")}</span></div></button>
+    </div>
+    <div class="note blue">🔒 <div>${T("Answers stay on this device until the respondent taps Send. Screening supports, but never replaces, a clinical assessment.","تبقى الإجابات على هذا الجهاز حتى يضغط المُجيب على «إرسال». أداة الفرز تدعم التقييم الإكلينيكي ولا تحل محله.")}</div></div>
+  </div>`;
+}
+
+/* ---------- respondent steps ---------- */
+function progressHTML(){
+  const total=STEPS.length-1, pct=Math.round(IDX/total*100);
+  const st=STEPS[IDX]; let sec="";
+  for(let i=IDX;i>=0;i--){ if(STEPS[i].type==="section"){ sec=L2(STEPS[i].t); break; } }
+  return `<div class="meta"><span>${esc(sec||T("Welcome","مرحباً"))}</span><span>${pct}%</span></div><div class="progress"><i style="width:${pct}%"></i></div>`;
+}
+function go(d){ DIR=d>0?"f":"b"; IDX=Math.max(0,Math.min(STEPS.length-1,IDX+d)); save(); renderStep(); window.scrollTo({top:0,behavior:"smooth"}); }
+function pick(id,v,auto=true){
+  ANS[id]=v; save();
+  document.querySelectorAll(".opt").forEach(b=>b.classList.toggle("sel", String(b.dataset.v)===String(v)));
+  if(auto) setTimeout(()=>go(1),260);
+}
+function backBtn(){ return IDX>0?`<button class="back-link" onclick="go(-1)">${T("← Back","→ رجوع")}</button>`:""; }
+
+function renderStep(){
+  const st=STEPS[IDX]; const anim = DIR==="b"?"anim back":"anim";
+  let h="";
+  if(st.type==="intro"){
+    const self=ROLE==="layan";
+    h=`<div class="card ${anim}">
+      <span class="kicker">${self?T("For Layan","إلى لَيان"):T("For Layan's sister","إلى أخت لَيان")}</span>
+      <h1>${self?T("Hi Layan. Let's map how your focus really works.","أهلاً لَيان. لنرسم صورة واقعية لتركيزك."):T("Thank you for helping. You see Layan in ways no one else does.","شكراً لمساعدتك. أنتِ ترين لَيان من زاوية لا يراها غيرك.")}</h1>
+      <p class="lead">${self?T("There are no right answers and no score to chase. Answer for how you usually are. Your sister answers a parallel version about what she sees at home, and your father puts both together.","لا توجد إجابات صحيحة ولا درجة تسعين إليها. أجيبي عن حالك المعتاد. أختك تُجيب عن نسخة موازية بما تراه في المنزل، ثم يجمع والدك الصورتين."):T("Please answer on your own, without comparing with Layan. Honest and specific beats kind and vague; that is what actually helps her.","أرجو أن تُجيبي وحدك دون مقارنة إجاباتك بإجابات لَيان. الصراحة والتحديد أنفع لها من المجاملة والعموميات.")}</p>
+      <div class="actions"><button class="btn" onclick="go(1)">${Object.keys(ANS).length?T("Continue where I left off","متابعة من حيث توقفت"):T("Start  ·  about 7 min","ابدئي  ·  نحو 7 دقائق")}</button>
+      ${Object.keys(ANS).length?`<button class="btn ghost" onclick="resetForm()">${T("Start over","البدء من جديد")}</button>`:""}</div>
+      <div class="note blue">🔒 <div>${T("Saved only on this phone as you go. You can close and come back.","يُحفظ على هذا الجوال فقط أثناء التعبئة. يمكنك الإغلاق والعودة لاحقاً.")}</div></div>
+    </div>`;
+  } else if(st.type==="section"){
+    h=`${progressHTML()}<div class="card ${anim}" style="text-align:center;padding:44px 26px">
+      <span class="kicker">${esc(L2(st.k))}</span><h1>${esc(L2(st.t))}</h1><p class="lead">${esc(L2(st.s))}</p>
+      <div class="actions" style="justify-content:center"><button class="btn" id="cont" onclick="go(1)">${T("Continue","متابعة")}</button></div>
+      <div style="margin-top:8px">${backBtn()}</div></div>`;
+  } else if(st.type==="likert"){
+    const v=ANS[st.id];
+    h=`${progressHTML()}<div class="card ${anim} lik">
+      <div class="stem">${T("Statement","العبارة")} ${st.n} / 18 · ${T("past 6 months","الأشهر الستة الماضية")}</div>
+      <h2>${esc(L2(st.q))}</h2>
+      <div class="opts">${LIK.map((l,i)=>`<button class="opt ${v===i?"sel":""}" data-v="${i}" onclick="pick('${st.id}',${i})"><span class="k">${i}</span><span class="lab">${esc(L2(l))}</span><span class="bar"><b style="width:${i*25}%"></b></span></button>`).join("")}</div>
+      <div class="actions">${backBtn()}<div class="sp"></div>${v!==undefined?`<button class="back-link" onclick="go(1)">${T("Next →","التالي ←")}</button>`:""}</div>
+      <div class="hint">${T("Tip: on a keyboard press","تلميح: على لوحة المفاتيح اضغط")} <span class="kbd">0</span>–<span class="kbd">4</span></div></div>`;
+  } else if(st.type==="choice"||st.type==="imp"){
+    const opts = st.type==="imp"?IMP:st.opts; const v=ANS[st.id];
+    h=`${progressHTML()}<div class="card ${anim}">
+      ${st.k?`<div class="stem">${esc(L2(st.k))}</div>`:st.type==="imp"?`<div class="stem">${T("How much has it been affected?","إلى أي حد تأثّر؟")}</div>`:""}
+      <h2>${esc(L2(st.q))}</h2>
+      <div class="opts">${opts.map((o,i)=>`<button class="opt ${String(v)===String(o.v)?"sel":""}" data-v="${o.v}" onclick='pick("${st.id}",${JSON.stringify(o.v)})'><span class="k">${i+1}</span><span class="lab">${esc(L2(o.l))}</span></button>`).join("")}</div>
+      <div class="actions">${backBtn()}<div class="sp"></div>${v!==undefined?`<button class="back-link" onclick="go(1)">${T("Next →","التالي ←")}</button>`:""}</div></div>`;
+  } else if(st.type==="multi"){
+    const v=ANS[st.id]||[];
+    h=`${progressHTML()}<div class="card ${anim}"><h2>${esc(L2(st.q))}</h2>${st.s?`<p class="lead">${esc(L2(st.s))}</p>`:""}
+      <div class="chips">${st.opts.map(o=>`<button class="chip ${v.includes(o.v)?"sel":""}" onclick="toggleMulti('${st.id}','${o.v}')">${esc(L2(o.l))}</button>`).join("")}</div>
+      <div class="actions">${backBtn()}<div class="sp"></div><button class="btn" onclick="go(1)">${v.length?T("Continue","متابعة"):T("Skip","تجاوز")}</button></div></div>`;
+  } else if(st.type==="text"){
+    h=`${progressHTML()}<div class="card ${anim}"><h2>${esc(L2(st.q))}</h2><p class="lead">${esc(L2(st.s))}</p>
+      <div style="margin-top:18px"><textarea id="ta" placeholder="${T("Type or use the microphone on your keyboard…","اكتبي أو استخدمي الميكروفون في لوحة المفاتيح…")}">${esc(ANS[st.id]||"")}</textarea></div>
+      <div class="actions">${backBtn()}<div class="sp"></div><button class="btn" onclick="ANS['${st.id}']=$('#ta').value;save();go(1)">${T("Finish","إنهاء")}</button></div></div>`;
+  } else if(st.type==="done"){
+    const msg=buildMessage();
+    h=`<div class="card ${anim}" style="text-align:center">
+      <div style="display:grid;place-items:center"><div class="done-ic">✓</div></div>
+      <h1>${ROLE==="layan"?T("Done. Thank you, Layan.","انتهيتِ. شكراً لكِ يا لَيان."):T("Done. Thank you.","انتهيتِ. شكراً لكِ.")}</h1>
+      <p class="lead">${T("Last step: tap the button and choose iMessage or WhatsApp, or paste it into a message to your father (iMessage or WhatsApp). Nothing is sent anywhere else.","الخطوة الأخيرة: اضغطي «نسخ» ثم الصقي النص في رسالة إلى والدك (iMessage أو واتساب). لا يُرسل شيء إلى أي مكان آخر.")}</p>
+      <div class="actions" style="justify-content:center;flex-wrap:wrap">
+        <button class="btn teal" onclick="shareMsg()">${T("Copy answers and send to your father","انسخي الإجابات وأرسليها إلى والدك")}</button>
+      </div>
+      <p class="hint">${T("If Copy does not work, press and hold the text below, Select All, then Copy.","إن لم يعمل النسخ، اضغطي مطولاً على النص أدناه ثم «تحديد الكل» ثم «نسخ».")}</p><textarea class="sumbox" readonly style="width:100%;min-height:200px;border:0" onfocus="this.select()">${esc(msg)}</textarea>
+      <div style="margin-top:12px">${backBtn()}</div>
+    </div>`;
+  }
+  $("#app").innerHTML=h;
+}
+function toggleMulti(id,v){
+  let a=ANS[id]||[];
+  if(v==="none") a = a.includes("none")?[]:["none"];
+  else { a=a.filter(x=>x!=="none"); a = a.includes(v)?a.filter(x=>x!==v):[...a,v]; }
+  ANS[id]=a; save(); renderStep();
+}
+function resetForm(){ ANS={}; IDX=0; save(); renderStep(); toast(T("Answers cleared","تم مسح الإجابات")); }
+document.addEventListener("keydown",e=>{
+  if(!ROLE||ROLE==="clinician"||e.target.tagName==="TEXTAREA"||e.target.tagName==="INPUT") return;
+  const st=STEPS[IDX];
+  if(st.type==="likert" && /^[0-4]$/.test(e.key)) pick(st.id, +e.key);
+  else if((st.type==="choice"||st.type==="imp") && /^[1-9]$/.test(e.key)){ const o=(st.type==="imp"?IMP:st.opts)[+e.key-1]; if(o) pick(st.id,o.v); }
+  else if(e.key==="Enter" && (st.type==="section"||st.type==="multi")) go(1);
+  else if(e.key==="ArrowLeft") go(LANG==="ar"?1:-1); else if(e.key==="ArrowRight") go(LANG==="ar"?-1:1);
+});
+
+/* ---------- encode / message ---------- */
+const b64e = s => btoa(unescape(encodeURIComponent(s))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+const b64d = s => decodeURIComponent(escape(atob(s.replace(/-/g,"+").replace(/_/g,"/"))));
+function counts(a){
+  let ia=0,hi=0,rawIA=0,rawHI=0,q=0,ans=0;
+  ITEMS.forEach((it,i)=>{const v=a["s"+(i+1)]; if(v===undefined) return; ans++;
+    if(it.d==="IA"){rawIA+=v; if(v>=3) ia++;} else {rawHI+=v; if(v>=3) hi++;}
+    if(it.q && v>=3) q++; });
+  return {ia,hi,rawIA,rawHI,q,ans};
+}
+function buildMessage(){
+  const c=counts(ANS), date=new Date().toISOString().slice(0,10);
+  const who = ROLE==="layan"?"Layan self-report":"Sister (home observer) report about Layan";
+  const impKeys = Object.keys(ANS).filter(k=>k.startsWith("i_"));
+  const lines=[
+    `ADHD assessment - ${who} - ${date}`,
+    `Inattention: ${c.ia}/9 rated Often or more (raw ${c.rawIA}/36)`,
+    `Hyperactivity-impulsivity: ${c.hi}/9 rated Often or more (raw ${c.rawHI}/36)`,
+    `Onset before 12: ${ANS.onset??"-"}`,
+    `Impact (0-3): ${impKeys.map(k=>k.slice(2)+" "+ANS[k]).join(", ")||"-"}`
+  ];
+  if(ROLE==="layan") lines.push(`PHQ-2 ${(+ANS.phq1||0)+(+ANS.phq2||0)}/6, GAD-2 ${(+ANS.gad1||0)+(+ANS.gad2||0)}/6, sleep ${ANS.sleep_h??"-"} h`);
+  if(ANS.free) lines.push(`Comment: ${ANS.free}`);
+  lines.push("", "Code for the clinician form (paste it there):", VERSION+"."+b64e(JSON.stringify({r:ROLE,d:date,a:ANS})));
+  return lines.join("\n");
+}
+async function shareMsg(){
+  const text=buildMessage();
+  if(navigator.share){ try{ await navigator.share({text}); return; }catch(e){ if(e.name==="AbortError") return; } }
+  copyMsg();
+}
+async function copyMsg(){
+  const text=buildMessage();
+  try{ await navigator.clipboard.writeText(text); toast(T("Copied. Paste it in a message to your father.","تم النسخ. الصقيه في رسالة إلى والدك.")); }
+  catch(e){ const ta=document.querySelector("textarea.sumbox"); if(ta){ta.focus();ta.select();} let ok=false; try{ok=document.execCommand("copy")}catch(_){} toast(ok?T("Copied","تم النسخ"):T("Select the text below and copy it","حدّدي النص أدناه وانسخيه")); }
+}
+
+/* =========================================================================
+   CLINICIAN
+   ========================================================================= */
+let CL = JSON.parse(LS.get("adhd_clin")||"null") || {self:null,sis:null,age:"",conf:{},crit:{},mim:{},labs:{},plan:[],sev:"",settings:[],notes:""};
+function csave(){ LS.set("adhd_clin", JSON.stringify(CL)); }
+function parseCode(txt){
+  const m=String(txt).match(/ADHD1\.([A-Za-z0-9_\-]+)/); if(!m) return null;
+  try{ return JSON.parse(b64d(m[1])); }catch(e){ return null; }
+}
+function importCode(which){
+  const el=$("#imp_"+which); const o=parseCode(el.value);
+  if(!o){ toast(T("No valid code found in that text","لم يُعثر على رمز صالح")); return; }
+  if(which==="self" && o.r!=="layan"){ toast(T("That code is the sister's report","هذا الرمز لتقرير الأخت")); return; }
+  if(which==="sis" && o.r!=="sister"){ toast(T("That code is Layan's self-report","هذا الرمز لتقرير لَيان الذاتي")); return; }
+  CL[which]=o; autoConfirm(); csave(); renderClinician(); toast(T("Imported","تم الاستيراد"));
+}
+function autoConfirm(){
+  // Pre-confirm a symptom only when every available informant rates it 3 or 4. Discordant items are left for the clinician.
+  ITEMS.forEach((_,i)=>{ const k="s"+(i+1); if(CL.conf[k]!==undefined && CL.conf[k]!=="auto") return;
+    const vs=[CL.self?.a?.[k],CL.sis?.a?.[k]].filter(v=>v!==undefined);
+    CL.conf[k] = vs.length && vs.every(v=>v>=3) ? "auto" : undefined; });
+}
+const isConf = k => CL.conf[k]===true || CL.conf[k]==="auto";
+function thresh(){ const a=+(CL.age||ageNow()); return a>=17?5:6; }
+function clinCounts(){
+  let ia=0,hi=0; ITEMS.forEach((it,i)=>{ if(isConf("s"+(i+1))) it.d==="IA"?ia++:hi++; }); return {ia,hi};
+}
+const MIMICS = [
+ ["iron",["Iron deficiency (ferritin, TSAT, CRP)","نقص الحديد (فيريتين، تشبع الترانسفيرين، CRP)"]],
+ ["vitd",["Vitamin D insufficiency","نقص فيتامين د"]],
+ ["thyroid",["Thyroid dysfunction (TSH)","اضطراب الغدة الدرقية (TSH)"]],
+ ["sleep",["Insufficient sleep / sleep disorder","قلة النوم / اضطراب النوم"]],
+ ["anx",["Anxiety disorder","اضطراب القلق"]],
+ ["dep",["Depressive disorder","الاكتئاب"]],
+ ["sub",["Caffeine, substances, medication effects","الكافيين أو المواد أو آثار الأدوية"]],
+ ["ld",["Specific learning disorder","اضطراب التعلّم النوعي"]],
+ ["sens",["Vision or hearing problem","ضعف البصر أو السمع"]],
+ ["stress",["Situational stress / academic overload","ضغوط ظرفية / عبء دراسي"]]
+];
+const MIMOPT=[["","Not assessed","لم يُقيَّم"],["ex","Excluded","مُستبعَد"],["tx","Present, treated / addressed","موجود وتمت معالجته"],["pos","Present, may explain symptoms","موجود وقد يفسّر الأعراض"],["pend","Pending work-up","قيد الاستقصاء"]];
+function mimicHint(k){
+  const a=CL.self?.a||{}, s=CL.sis?.a||{};
+  const phq=(+a.phq1||0)+(+a.phq2||0), gad=(+a.gad1||0)+(+a.gad2||0);
+  if(k==="dep" && CL.self) return phq>=3?["PHQ-2 "+phq+"/6: positive screen","PHQ-2 "+phq+"/6: فرز إيجابي",1]:["PHQ-2 "+phq+"/6","PHQ-2 "+phq+"/6",0];
+  if(k==="anx" && CL.self) return gad>=3?["GAD-2 "+gad+"/6: positive screen","GAD-2 "+gad+"/6: فرز إيجابي",1]:["GAD-2 "+gad+"/6","GAD-2 "+gad+"/6",0];
+  if(k==="sleep"){ const short=["lt5","5_6"].includes(a.sleep_h); const sis=s.o_sleep>=3;
+    if(short||sis) return [`Self sleep ${a.sleep_h||"-"} h; sister rates short sleep ${s.o_sleep??"-"}/4`,`النوم الذاتي ${a.sleep_h||"-"} ساعات؛ تقييم الأخت ${s.o_sleep??"-"}/4`,1]; }
+  if(k==="sub" && a.caff==="5p") return ["5 or more caffeinated drinks daily","5 مشروبات منبّهة أو أكثر يومياً",1];
+  if(k==="iron"){ const f=+CL.labs.ferritin; if(CL.labs.ferritin) return f<30?["Ferritin "+f+": under 30, iron deficiency likely","فيريتين "+f+": أقل من 30",1]:["Ferritin "+f,"فيريتين "+f,0]; }
+  if(k==="vitd"){ const d=+CL.labs.vitd; if(CL.labs.vitd) return d<50?["25-OH D "+d+" nmol/L: under 50","فيتامين د "+d+": أقل من 50",1]:["25-OH D "+d,"فيتامين د "+d,0]; }
+  if(k==="stress" && s.o_change==="worse") return ["Sister: worse recently (consider new stressor)","الأخت: أسوأ مؤخراً (فكّر في ضغط مستجد)",1];
+  return null;
+}
+const CRIT=[
+ ["A",["Symptom count","عدد الأعراض"],["Confirmed symptoms at or over the age threshold, for 6 months or more","أعراض مؤكدة تبلغ حد العمر أو تتجاوزه لمدة 6 أشهر أو أكثر"]],
+ ["B",["Onset before age 12","البدء قبل سن 12"],["Several symptoms present before 12, i.e. before January 2020 (retrospective, collateral)","عدة أعراض قبل سن 12، أي قبل يناير 2020 (استرجاعي، من مصادر مساندة)"]],
+ ["C",["Two or more settings","بيئتان أو أكثر"],["Home plus university, work, or social","المنزل مع الجامعة أو العمل أو الحياة الاجتماعية"]],
+ ["D",["Functional impairment","الضعف الوظيفي"],["Clear interference with academic, social, or occupational function","تأثير واضح على الأداء الدراسي أو الاجتماعي أو المهني"]],
+ ["E",["Not better explained","لا يُفسَّر بغيره"],["Mimics excluded or insufficient to explain the picture","المحاكيات مستبعدة أو لا تكفي لتفسير الصورة"]]
+];
+function critAuto(){
+  const c=clinCounts(), t=thresh();
+  const A = (c.ia>=t||c.hi>=t)?"met":"notmet";
+  const on=[CL.self?.a?.onset,CL.sis?.a?.onset];
+  const Bh = on.includes("yes")?"likely":on.includes("some")?"possible":"";
+  const sets=new Set(CL.settings||[]);
+  const C = sets.size>=2?"met":"notmet";
+  const maxImp = (o)=>Math.max(-1,...Object.entries(o?.a||{}).filter(([k,v])=>k.startsWith("i_")&&v!=="na").map(([k,v])=>+v));
+  const Dh = Math.max(maxImp(CL.self),maxImp(CL.sis));
+  const mims=Object.values(CL.mim||{});
+  const Eh = mims.includes("pos")?"bad":mims.includes("pend")?"pend":"";
+  return {A,c,t,Bh,C,Dh,Eh};
+}
+function setv(path,val){ const p=path.split("."); let o=CL; while(p.length>1){const k=p.shift(); o[k]=o[k]||{}; o=o[k];} o[p[0]]=val; csave(); renderClinician(true); }
+function toggleSet(v){ const s=new Set(CL.settings||[]); s.has(v)?s.delete(v):s.add(v); CL.settings=[...s]; csave(); renderClinician(true); }
+function togglePlan(v){ const s=new Set(CL.plan||[]); s.has(v)?s.delete(v):s.add(v); CL.plan=[...s]; csave(); renderClinician(true); }
+function toggleConf(k){ CL.conf[k] = isConf(k)?false:true; csave(); renderClinician(true); }
+
+const PLAN=[
+ ["iron",["Correct iron deficiency, then recheck ferritin","علاج نقص الحديد ثم إعادة الفيريتين"]],
+ ["vitd",["Replete vitamin D","تعويض فيتامين د"]],
+ ["sleep",["Sleep hygiene and sleep log for 2 weeks","تحسين النوم وسجل نوم لمدة أسبوعين"]],
+ ["rescreen",["Re-screen in 8 to 12 weeks after mimics addressed","إعادة الفرز بعد 8 إلى 12 أسبوعاً من معالجة المحاكيات"]],
+ ["refer",["Refer to psychiatry for diagnostic interview (e.g., DIVA-5)","الإحالة إلى الطب النفسي لمقابلة تشخيصية (مثل DIVA-5)"]],
+ ["asrs",["Formal validated Arabic ASRS","مقياس ASRS العربي المعتمد"]],
+ ["uni",["University disability / student support services","خدمات دعم الطلاب في الجامعة"]],
+ ["psyed",["Psychoeducation; study-skills and organization coaching","التثقيف وتدريب مهارات المذاكرة والتنظيم"]]
+];
+
+function renderClinician(keepScroll){
+  const y=window.scrollY;
+  const a=critAuto(), t=a.t, c=a.c;
+  const sc=(v)=>v===undefined?`<span class="sc">–</span>`:`<span class="sc s${v}">${v}</span>`;
+  const self=CL.self?.a||{}, sis=CL.sis?.a||{};
+  const sc3=(o,d)=>ITEMS.filter((it,i)=>it.d===d && (o["s"+(i+1)]>=3)).length;
+  let rows="";
+  ITEMS.forEach((it,i)=>{
+    if(i===0) rows+=`<tr class="dom"><td colspan="4">${T("Inattention","قلة الانتباه")}</td></tr>`;
+    if(i===9) rows+=`<tr class="dom"><td colspan="4">${T("Hyperactivity-impulsivity","فرط الحركة والاندفاعية")}</td></tr>`;
+    const k="s"+(i+1), v1=self[k], v2=sis[k];
+    const disc = v1!==undefined && v2!==undefined && ((v1>=3)!==(v2>=3));
+    rows+=`<tr class="${disc?"disc":""}"><td>${i+1}. ${esc(LANG==="ar"?it.she[1]:it.short)}${disc?` <span class="status s-warn">${T("discordant","متباين")}</span>`:""}</td><td>${sc(v1)}</td><td>${sc(v2)}</td><td><input type="checkbox" class="tog" ${isConf(k)?"checked":""} onchange="toggleConf('${k}')"></td></tr>`;
+  });
+  const st=(cond,ok,no)=>`<span class="status ${cond?"s-ok":"s-no"}">${cond?ok:no}</span>`;
+  const sel=(path,cur,opts)=>`<select onchange="setv('${path}',this.value)">${opts.map(o=>`<option value="${o[0]}" ${cur===o[0]?"selected":""}>${esc(L2([o[1],o[2]]))}</option>`).join("")}</select>`;
+
+  // verdict
+  const cr=CL.crit||{};
+  const B=cr.B, D=cr.D;
+  const Aok=a.A==="met", Bok=B==="yes", Cok=a.C==="met", Dok=D==="yes";
+  const Eok = cr.E==="yes";
+  const iaMet=c.ia>=t, hiMet=c.hi>=t;
+  const pres = iaMet&&hiMet?["Combined presentation","النمط المشترك"]:iaMet?["Predominantly inattentive presentation","النمط الغالب عليه قلة الانتباه"]:hiMet?["Predominantly hyperactive-impulsive presentation","النمط الغالب عليه فرط الحركة والاندفاعية"]:null;
+  let verdict, vsub;
+  if(!CL.self && !CL.sis){ verdict=T("Awaiting reports","بانتظار التقارير"); vsub=T("Paste Layan's and her sister's codes above.","الصق رمزَي لَيان وأختها في الأعلى."); }
+  else if(Aok&&Bok&&Cok&&Dok&&Eok){ verdict=T("DSM-5-TR criteria A to E documented as met","معايير DSM-5-TR من A إلى E موثّقة كمستوفاة"); vsub=(pres?L2(pres)+". ":"")+T("Diagnosis rests with her treating clinician after interview.","التشخيص يعود لطبيبها المعالج بعد المقابلة."); }
+  else if(Aok){ verdict=T("Symptom threshold met; other criteria not yet established","حد الأعراض مستوفى؛ بقية المعايير لم تثبت بعد"); vsub=T("Proceed to formal assessment. Address mimics in parallel.","انتقل إلى التقييم الرسمي مع معالجة المحاكيات بالتوازي."); }
+  else { verdict=T("Symptom threshold not met on confirmed items","حد الأعراض غير مستوفى في البنود المؤكدة"); vsub=T("Review discordant items; subthreshold ADHD with impairment can still warrant assessment (other specified ADHD).","راجع البنود المتباينة؛ الأعراض دون الحد مع ضعف وظيفي قد تستدعي التقييم (ADHD محدد آخر)."); }
+
+  const note=buildNote(a,pres);
+  $("#app").innerHTML=`
+  <div class="note rose" style="margin-top:0">⚖️ <div>${T("Dual-role caution: you are Layan's father. This page structures collateral evidence for handover; the diagnosis and any stimulant decision belong to her own treating clinician.","تنبيه ازدواجية الدور: أنت والد لَيان. هذه الصفحة تنظّم الأدلة لتسليمها؛ التشخيص وأي قرار دوائي يعودان إلى طبيبها المعالج.")}</div></div>
+
+  <div class="grid2">
+   <div class="panel"><h3><span class="n">1</span>${T("Layan, self-report","لَيان، التقرير الذاتي")} ${CL.self?`<span class="status s-ok">✓ ${esc(CL.self.d)}</span>`:""}</h3>
+     <p class="sub">${T("Paste the whole message she sent; the code is picked out automatically.","الصق رسالتها كاملة؛ يُلتقط الرمز تلقائياً.")}</p>
+     <textarea id="imp_self" style="min-height:70px" placeholder="ADHD1.…"></textarea>
+     <div class="actions" style="margin-top:10px"><button class="btn" onclick="importCode('self')">${T("Import","استيراد")}</button>${CL.self?`<button class="btn ghost" onclick="CL.self=null;csave();renderClinician()">${T("Clear","مسح")}</button>`:""}</div></div>
+   <div class="panel"><h3><span class="n">2</span>${T("Sister, home observer","الأخت، الملاحِظة في المنزل")} ${CL.sis?`<span class="status s-ok">✓ ${esc(CL.sis.d)}</span>`:""}</h3>
+     <p class="sub">${T("Paste the whole message she sent.","الصق رسالتها كاملة.")}</p>
+     <textarea id="imp_sis" style="min-height:70px" placeholder="ADHD1.…"></textarea>
+     <div class="actions" style="margin-top:10px"><button class="btn" onclick="importCode('sis')">${T("Import","استيراد")}</button>${CL.sis?`<button class="btn ghost" onclick="CL.sis=null;csave();renderClinician()">${T("Clear","مسح")}</button>`:""}</div></div>
+  </div>
+
+  <div class="panel">
+    <h3><span class="n">3</span>${T("Symptom matrix","مصفوفة الأعراض")}</h3>
+    <p class="sub">${T("A symptom counts at 3 (Often) or 4 (Very often). Items both informants endorse are pre-confirmed; amber rows disagree and need your interview judgment.","يُحتسب العرض عند 3 (غالباً) أو 4 (دائماً تقريباً). البنود التي يتفق عليها المصدران مؤكدة مسبقاً؛ الصفوف الكهرمانية متباينة وتحتاج حكمك من المقابلة.")}</p>
+    <div class="row" style="margin-bottom:10px"><div class="field" style="margin:0;width:180px"><label>${T("Layan's age (years)","عمر لَيان (بالسنوات)")}</label><input type="number" min="5" max="60" value="${esc(CL.age||ageNow())}" onchange="setv('age',this.value)" placeholder="${T("e.g. 19","مثال: 19")}"></div>
+      <div class="hint" style="margin:18px 0 0">${T("Threshold","الحد")}: <b>${t}</b> ${T("of 9 per domain","من 9 لكل مجال")} (${T("17 or older: 5; under 17: 6","17 فأكثر: 5؛ أقل من 17: 6")})</div></div>
+    <div class="kpis">
+      <div class="kpi"><div class="v">${CL.self?sc3(self,"IA"):"–"}<span style="font-size:14px;color:var(--mute)">/9</span></div><div class="l">${T("IA, self","قلة الانتباه، ذاتي")}</div></div>
+      <div class="kpi"><div class="v">${CL.sis?sc3(sis,"IA"):"–"}<span style="font-size:14px;color:var(--mute)">/9</span></div><div class="l">${T("IA, sister","قلة الانتباه، الأخت")}</div></div>
+      <div class="kpi"><div class="v">${CL.self?sc3(self,"HI"):"–"}<span style="font-size:14px;color:var(--mute)">/9</span></div><div class="l">${T("HI, self","فرط الحركة، ذاتي")}</div></div>
+      <div class="kpi"><div class="v">${CL.sis?sc3(sis,"HI"):"–"}<span style="font-size:14px;color:var(--mute)">/9</span></div><div class="l">${T("HI, sister","فرط الحركة، الأخت")}</div></div>
+    </div>
+    <div style="overflow:auto;margin-top:12px"><table class="sym"><thead><tr><th>${T("Symptom","العرض")}</th><th>${T("Self","ذاتي")}</th><th>${T("Sister","الأخت")}</th><th>${T("Confirmed","مؤكد")}</th></tr></thead><tbody>${rows}</tbody></table></div>
+    <div class="row" style="margin-top:12px;gap:8px">${st(iaMet,T("IA confirmed ","قلة الانتباه مؤكدة ")+c.ia+"/9",T("IA ","قلة الانتباه ")+c.ia+"/9")} ${st(hiMet,T("HI confirmed ","فرط الحركة مؤكد ")+c.hi+"/9",T("HI ","فرط الحركة ")+c.hi+"/9")}</div>
+  </div>
+
+  <div class="panel">
+    <h3><span class="n">4</span>${T("DSM-5-TR criteria","معايير DSM-5-TR")}</h3>
+    <div class="crit"><div class="L">A</div><div class="t"><b>${L2(CRIT[0][1])}</b><span>${L2(CRIT[0][2])}</span></div><div>${st(Aok,T("Met (auto)","مستوفى (تلقائي)"),T("Not met (auto)","غير مستوفى (تلقائي)"))}</div></div>
+    <div class="crit"><div class="L">B</div><div class="t"><b>${L2(CRIT[1][1])}</b><span>${L2(CRIT[1][2])}. ${T("Reports","التقارير")}: ${T("self","ذاتي")} ${esc(self.onset||"–")}, ${T("sister","الأخت")} ${esc(sis.onset||"–")}${self.onset_src?.length?" ("+esc(self.onset_src.join(", "))+")":""}</span></div>${sel("crit.B",B,[["","Not decided","لم يُحسم"],["yes","Established","ثابت"],["unclear","Unclear","غير واضح"],["no","Not established","غير ثابت"]])}</div>
+    <div class="crit"><div class="L">C</div><div class="t"><b>${L2(CRIT[2][1])}</b><span>${L2(CRIT[2][2])}</span>
+      <div class="chips" style="margin-top:8px">${[["home",["Home","المنزل"]],["uni",["University","الجامعة"]],["work",["Work / training","العمل / التدريب"]],["social",["Social","اجتماعي"]]].map(([v,l])=>`<button class="chip ${CL.settings?.includes(v)?"sel":""}" style="padding:7px 12px;font-size:13px" onclick="toggleSet('${v}')">${L2(l)}</button>`).join("")}</div></span></div><div>${st(Cok,T("Met","مستوفى"),T("Fewer than 2","أقل من 2"))}</div></div>
+    <div class="crit"><div class="L">D</div><div class="t"><b>${L2(CRIT[3][1])}</b><span>${L2(CRIT[3][2])}. ${T("Highest rated impact","أعلى أثر مُقيَّم")}: ${a.Dh>=0?a.Dh+"/3":"–"}</span></div>${sel("crit.D",D,[["","Not decided","لم يُحسم"],["yes","Clear impairment","ضعف واضح"],["equiv","Equivocal / mild","ملتبس / بسيط"],["no","None","لا يوجد"]])}</div>
+    <div class="crit"><div class="L">E</div><div class="t"><b>${L2(CRIT[4][1])}</b><span>${L2(CRIT[4][2])}${a.Eh==="bad"?` · <span class="status s-bad">${T("a mimic may explain symptoms","قد يفسّر أحد المحاكيات الأعراض")}</span>`:a.Eh==="pend"?` · <span class="status s-warn">${T("work-up pending","الاستقصاء جارٍ")}</span>`:""}</span></div>${sel("crit.E",cr.E,[["","Not decided","لم يُحسم"],["yes","Met: not better explained","مستوفى: لا يُفسَّر بغيره"],["no","Not met","غير مستوفى"]])}</div>
+  </div>
+
+  <div class="panel">
+    <h3><span class="n">5</span>${T("Differential and mimics","التشخيص التفريقي والمحاكيات")}</h3>
+    <p class="sub">${T("Flags appear from her answers and the labs you enter.","تظهر التنبيهات من إجاباتها ومن التحاليل التي تُدخلها.")}</p>
+    <div class="labs">${[["ferritin","Ferritin (mcg/L)"],["tsat","TSAT (%)"],["crp","CRP (mg/L)"],["hb","Hb (g/L)"],["mcv","MCV (fL)"],["vitd","25-OH D (nmol/L)"],["tsh","TSH (mIU/L)"],["labdate",T("Lab date","تاريخ التحليل")]].map(([k,l])=>`<div class="field" style="margin:0"><label>${l}</label><input type="${k==="labdate"?"date":"number"}" step="any" value="${esc(CL.labs[k]||"")}" onchange="setv('labs.${k}',this.value)"></div>`).join("")}</div>
+    <div style="margin-top:10px">${MIMICS.map(([k,l])=>{const h=mimicHint(k);return `<div class="mim"><div>${esc(L2(l))}${h?`<small style="color:${h[2]?"#b45309":"var(--mute)"}">${h[2]?"⚑ ":""}${esc(LANG==="ar"?h[1]:h[0])}</small>`:""}</div>${sel("mim."+k,CL.mim[k]||"",MIMOPT)}</div>`}).join("")}</div>
+  </div>
+
+  <div class="panel">
+    <h3><span class="n">6</span>${T("Formulation and plan","الصياغة والخطة")}</h3>
+    <div class="verdict"><div style="opacity:.7;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase">${T("Working status","الحالة الحالية")}</div><div class="big">${esc(verdict)}</div><div class="small">${esc(vsub)}</div></div>
+    <div class="grid2" style="margin-top:6px">
+      <div class="field"><label>${T("Severity (if criteria met)","الشدة (إن استوفيت المعايير)")}</label>${sel("sev",CL.sev,[["","Not specified","غير محدد"],["mild","Mild","خفيف"],["moderate","Moderate","متوسط"],["severe","Severe","شديد"]])}</div>
+      <div class="field"><label>${T("Clinician comments","تعليقات الطبيب")}</label><input type="text" value="${esc(CL.notes)}" onchange="setv('notes',this.value)" placeholder="${T("Interview impressions, collateral from parents…","انطباعات المقابلة، معلومات من الوالدين…")}"></div>
+    </div>
+    <div class="chips">${PLAN.map(([v,l])=>`<button class="chip ${CL.plan?.includes(v)?"sel":""}" onclick="togglePlan('${v}')">${esc(L2(l))}</button>`).join("")}</div>
+  </div>
+
+  <div class="panel">
+    <h3><span class="n">7</span>${T("Handover note (plain ASCII)","مذكرة التسليم (نص ASCII)")}</h3>
+    <p class="sub">${T("Ready to paste into a referral letter or Cerner.","جاهزة للصق في خطاب إحالة أو Cerner.")}</p>
+    <pre class="notebox" id="note">${esc(note)}</pre>
+    <div class="actions noprint"><button class="btn" onclick="copyNote()">${T("Copy note","نسخ المذكرة")}</button><div class="sp"></div><button class="btn ghost" onclick="LS.del('adhd_clin');CL={self:null,sis:null,age:'',conf:{},crit:{},mim:{},labs:{},plan:[],sev:'',settings:[],notes:''};renderClinician()">${T("Reset","إعادة ضبط")}</button></div>
+  </div>`;
+  if(keepScroll) window.scrollTo(0,y);
+}
+function buildNote(a,pres){
+  const self=CL.self?.a||{}, sis=CL.sis?.a||{}, c=a.c, t=a.t, cr=CL.crit||{};
+  const lab=CL.labs||{};
+  const n3=(o,d)=>ITEMS.filter((it,i)=>it.d===d && o["s"+(i+1)]>=3).length;
+  const conf=ITEMS.map((it,i)=>isConf("s"+(i+1))?(i+1)+" "+it.short:null).filter(Boolean);
+  const disc=ITEMS.map((it,i)=>{const v1=self["s"+(i+1)],v2=sis["s"+(i+1)];return v1!==undefined&&v2!==undefined&&((v1>=3)!==(v2>=3))?(i+1)+" "+it.short+" (self "+v1+", sister "+v2+")":null}).filter(Boolean);
+  const mimTxt=MIMICS.map(([k,l])=>{const v=CL.mim[k]; const o=MIMOPT.find(x=>x[0]===(v||"")); return "  - "+l[0]+": "+o[1]}).join("\n");
+  const plan=(CL.plan||[]).map(v=>"  - "+PLAN.find(p=>p[0]===v)[1][0]).join("\n")||"  - Not yet specified";
+  const word={yes:"established",unclear:"unclear",no:"not established","":"not decided",undefined:"not decided"};
+  const dword={yes:"clear impairment",equiv:"equivocal or mild",no:"none","":"not decided",undefined:"not decided"};
+  const imp=o=>Object.entries(o).filter(([k])=>k.startsWith("i_")).map(([k,v])=>k.slice(2)+" "+v).join(", ")||"not reported";
+  const phq=(+self.phq1||0)+(+self.phq2||0), gad=(+self.gad1||0)+(+self.gad2||0);
+  const labs=[["Ferritin",lab.ferritin,"mcg/L"],["TSAT",lab.tsat,"%"],["CRP",lab.crp,"mg/L"],["Hb",lab.hb,"g/L"],["MCV",lab.mcv,"fL"],["25-OH vitamin D",lab.vitd,"nmol/L"],["TSH",lab.tsh,"mIU/L"]].filter(x=>x[1]).map(x=>x[0]+" "+x[1]+" "+x[2]).join("; ");
+  const L=[];
+  L.push("ADHD STRUCTURED SCREENING SUMMARY (collateral synthesis, not a diagnosis)");
+  L.push("Subject: Layan, DOB 22 Jan 2008, age "+(CL.age||ageNow())+". Prepared: "+new Date().toISOString().slice(0,10)+".");
+  L.push("Informants: self-report ("+(CL.self?.d||"not received")+"); elder sister, home observer ("+(CL.sis?.d||"not received")+").");
+  L.push("Instrument: 18-item DSM-5-TR aligned rating, 0 to 4 over 6 months; symptom counted at 3 (often) or 4 (very often). Bilingual, non-validated adaptation; validated Arabic ASRS recommended for formal use.");
+  L.push("");
+  L.push("CRITERION A (threshold "+t+" or more of 9 per domain"+(t===5?", age 17 or over":", under 17")+")");
+  L.push("  Inattention: self "+(CL.self?n3(self,"IA"):"-")+"/9, sister "+(CL.sis?n3(sis,"IA"):"-")+"/9, confirmed "+c.ia+"/9.");
+  L.push("  Hyperactivity-impulsivity: self "+(CL.self?n3(self,"HI"):"-")+"/9, sister "+(CL.sis?n3(sis,"HI"):"-")+"/9, confirmed "+c.hi+"/9.");
+  L.push("  Status: "+(a.A==="met"?"met":"not met")+" on confirmed items.");
+  if(conf.length) L.push("  Confirmed: "+conf.join("; ")+".");
+  if(disc.length) L.push("  Discordant (needs interview): "+disc.join("; ")+".");
+  L.push("CRITERION B (onset before 12): "+word[cr.B]+". Self recall: "+(self.onset||"-")+"; sister recall: "+(sis.onset||"-")+".");
+  L.push("CRITERION C (settings): "+((CL.settings||[]).map(x=>({home:"home",uni:"university",work:"work or training",social:"social"}[x])).join(", ")||"not documented")+" ("+(a.C==="met"?"met":"not met")+").");
+  L.push("CRITERION D (impairment): "+dword[cr.D]+". Self ratings 0-3: "+imp(self)+". Sister ratings 0-3: "+imp(sis)+".");
+  L.push("CRITERION E (not better explained): "+({yes:"met",no:"not met"}[cr.E]||"not decided")+".");
+  L.push("");
+  L.push("DIFFERENTIAL / MIMICS");
+  L.push(mimTxt);
+  L.push("  Screens: PHQ-2 "+(CL.self?phq+"/6":"-")+" (positive 3 or over); GAD-2 "+(CL.self?gad+"/6":"-")+" (positive 3 or over); sleep "+(self.sleep_h||"-").replace("_"," to ").replace("lt","under ").replace("gt","over ")+" h on school nights; caffeine "+(self.caff||"-").replace("_"," to ").replace("5p","5 or more")+" daily; daytime sleepiness "+(self.sleepy??"-")+"/4.");
+  if(labs) L.push("  Labs"+(lab.labdate?" ("+lab.labdate+")":"")+": "+labs+".");
+  if(sis.o_change) L.push("  Sister: course over 1 to 2 years "+sis.o_change+"; observed short sleep "+(sis.o_sleep??"-")+"/4; anxious or low "+(sis.o_mood??"-")+"/4.");
+  L.push("");
+  L.push("FORMULATION");
+  L.push("  Presentation (if criteria met): "+(pres?pres[0]:"none at threshold")+(CL.sev?"; severity "+CL.sev:"")+".");
+  if(CL.notes) L.push("  Comments: "+CL.notes);
+  if(self.free) L.push("  Self, own words: "+self.free);
+  if(sis.free) L.push("  Sister, examples: "+sis.free);
+  L.push("");
+  L.push("PLAN");
+  L.push(plan);
+  L.push("");
+  L.push("Note: prepared by a family member who is a physician, as collateral for the treating clinician. Diagnosis requires clinical interview, developmental history, and multi-setting evidence (DSM-5-TR; NICE NG87).");
+  return L.join("\n").replace(/[–—]/g,"-").replace(/[^\x00-\x7F؀-ۿ]/g,"");
+}
+async function copyNote(){ try{ await navigator.clipboard.writeText($("#note").textContent); toast(T("Note copied","تم نسخ المذكرة")); }catch(e){ toast("Copy failed"); } }
+
+/* ---------- boot ---------- */
+document.documentElement.lang=LANG; document.documentElement.dir=LANG==="ar"?"rtl":"ltr";
+$("#langBtn").textContent = LANG==="ar"?"English":"العربية";
+route();
+</script>
+</body>
+</html>
